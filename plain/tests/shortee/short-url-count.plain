@@ -1,0 +1,14 @@
+---
+module: shortee
+func_id: short-url-count
+---
+
+***conformance tests***
+
+# count-line
+`GET /` shows a line matching `<n> short URLs created`, where `<n>` is a whole number.
+
+# count-grows
+Reading `<n>` from `GET /`, then submitting :ShortenForm: with URL `https://example.com/count`, shows `<n+1> short URLs created` in the response.
+
+***acceptance tests***

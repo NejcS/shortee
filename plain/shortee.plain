@@ -65,3 +65,10 @@ Submitting :ShortenForm: with a valid URL and a Custom alias field that is not e
 - When that value is not a :CustomAlias:, nothing is stored, :ResultArea: shows an error :Alert: `Invalid alias`, and both fields keep the submitted values.
 - When a :ShortUrl: already has that alias, nothing is stored, :ResultArea: shows an error :Alert: `Alias is already taken`, and both fields keep the submitted values.
 - After a successful submission, the Custom alias field is empty.
+
+
+# short-url-count
+The home page shows the line `<n> short URLs created` below :ShortenForm: and :ResultArea:, where `<n>` is the number of stored :ShortUrl: items.
+- With no :ShortUrl: the line is `0 short URLs created`.
+- The line shows on `GET /` and in the response to a submission; after a submission that stores a :ShortUrl:, `<n>` is one larger than before.
+- A submission that stores nothing leaves `<n>` unchanged.
