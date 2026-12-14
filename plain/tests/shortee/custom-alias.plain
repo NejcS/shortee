@@ -1,0 +1,30 @@
+---
+module: shortee
+func_id: custom-alias
+---
+
+***conformance tests***
+
+# create-with-custom-alias
+Submitting :ShortenForm: with URL `https://example.com/talk` and Custom alias `my-talk-<n>`, where `<n>` is a random 6-digit number, shows `Your new URL has been created successfully!`.
+- The `New URL` link has text and href :BaseUrl:, `/my-talk-<n>`.
+- The URL and Custom alias textboxes are empty.
+- A `GET` of that href, without following redirects, returns HTTP 308 with `Location` `https://example.com/talk`.
+
+# trimmed-custom-alias
+Submitting :ShortenForm: with URL `https://example.com/talk` and Custom alias `  trim-<n>  `, where `<n>` is a random 6-digit number, gives a `New URL` link with href :BaseUrl:, `/trim-<n>`.
+
+# empty-custom-alias
+Submitting :ShortenForm: with URL `https://example.com/talk` and an empty Custom alias gives a `New URL` link whose href is :BaseUrl:, `/`, and 10 letters or digits.
+
+# alias-taken
+After creating a short URL with Custom alias `taken-<n>`, where `<n>` is a random 6-digit number, submitting :ShortenForm: again with URL `https://example.com/other` and Custom alias `taken-<n>` shows `Alias is already taken`.
+- The URL textbox holds `https://example.com/other` and the Custom alias textbox holds `taken-<n>`.
+- `Your new URL has been created successfully!` is not shown.
+
+***acceptance tests***
+
+# alias-invalid
+Submitting :ShortenForm: with URL `https://example.com/talk` and Custom alias `a b!` shows `Invalid alias`.
+- The URL textbox holds `https://example.com/talk` and the Custom alias textbox holds `a b!`.
+- `Your new URL has been created successfully!` is not shown.
